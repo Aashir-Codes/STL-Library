@@ -1,145 +1,135 @@
 #pragma once
+#include <exception>
 #include <stdexcept>
-#include<exception>
-#include<string>
+#include <string>
 template <typename T>
 
-class Vector
-{
+class Vector {
 private:
-	T* arr;
-	int size;
-	int capacity;
+  T *arr;
+  int size;
+  int capacity;
 
+  void Shifting(int index) {
 
-	void Shifting(int index)
-	{
+    if (index < 0 || index > size - 1) {
 
-		if (index < 0 || index > size - 1)
-		{
-			
-			throw std::out_of_range("index is out of bound");
-		}
-		for (int i = index; i < size - 1; i++)
-			arr[i] = arr[i + 1];
-	}
-
+      throw std::out_of_range("index is out of bound");
+    }
+    for (int i = index; i < size - 1; i++)
+      arr[i] = arr[i + 1];
+  }
 
 public:
+  //
+  //                      APPLYING RULE OF THREE
+  //
+  Vector() : size(0), capacity(1), arr(new T[capacity]{}) {};
 
-	//
-	//                      APPLYING RULE OF THREE
-	//
-	Vector() :size(0), capacity(1), arr(new T[capacity]) {};
+  Vector(int _size) {
+    if (_size < 0)
+      throw std::invalid_argument(
+          "You cannot initialise a vector with negative size");
+    capacity = _size;
+    size = 0;
+    arr = new T[capacity]{};
+  }
 
-	Vector(int _size) {
-		if (_size < 0)
-			throw std::invalid_argument("You cannot initialise a vector with negative size");
-		capacity = _size;
-		size = 0;
-		arr = new T[capacity]{};
-	}
+  Vector(const Vector &other) {
+    size = other.size;
+    capacity = other.capacity;
 
-	Vector(const Vector& other)
-	{
-		size = other.size;
-		capacity = other.capacity;
+    arr = new T[capacity]{};
+    for (int i = 0; i < other.size; i++)
+      arr[i] = other.arr[i];
+  }
+  Vector &operator=(const Vector &other) {
+    if (this == &other)
+      return *this;
+    size = other.size;
+    capacity = other.capacity;
+    delete[] arr;
+    arr = new T[capacity]{};
+    for (int i = 0; i < other.size; i++)
+      arr[i] = other.arr[i];
 
-		arr = new T[capacity]{};
-		for (int i = 0; i < other.size; i++)
-			arr[i] = other.arr[i];
+    return *this;
+  }
+  ~Vector() { delete[] arr; }
 
-	}
-	Vector& operator = (const Vector& other)
-	{
-		if (this == &other) return *this;
-		size = other.size;
-		capacity = other.capacity;
+  /*                     CAPACITY MANAGEMENT                 */
 
-		delete[] arr;
-		arr = new T[capacity]{};
-		for (int i = 0; i < other.size; i++)
-			arr[i] = other.arr[i];
+  T &operator[](int index) {
+    if (index < 0 || index >= size)
+      throw(std::out_of_range("Index is out of Bound!"));
 
-		return *this;
-	}
-	~Vector()
-	{
-		delete[] arr;
+    return arr[index];
+  }
+  void Pop_back() {
+    if (size == 0)
+      throw std::underflow_error("Cannot pop from empty vector");
+    size--;
+  }
+  void push_back(T object) {
+    if (size == capacity)
+      reserve((capacity == 0) ? 1 : capacity * 2);
+    arr[size++] = object;
+  }
 
-	}
+  void resize(int n) {
+    if (n > capacity)
+      reserve(n);
 
+    if (n < size) {
+      for (int i = n; i < size; i++)
+        arr[i] = T();
+    }
 
-	/*                     CAPACITY MANAGEMENT                 */
+    size = n;
+  }
 
-	void Pop_back() {
-		if (size == 0)
-			throw std::underflow_error("Cannot pop from empty vector");
-		size--;
-	}
-	void push_back(T object)
-	{
-		if (size == capacity) reserve(capacity == 0 ? 1 : capacity * 2);
-		arr[size++] = object;
+  void reserve(int n) {
+    if (n <= capacity)
+      return;
+    T *newArr = new T[n]{};
+    for (int i = 0; i < size; i++)
+      newArr[i] = arr[i];
 
-	}
-	void resize(int n)
-	{
-		if (n > capacity) reserve(n);
+    delete[] arr;
+    arr = newArr;
+    capacity = n;
+  }
 
-		if (n > size) {
-			for (int i = size; i < n; i++)
-				arr[i] = T();          
-		}
-		size = n;
-		
-	}
-	void reserve(int n) {
-		if (n <= capacity) return;        
-		T* newArr = new T[n]{};
-		for (int i = 0; i < size; i++)
-			newArr[i] = arr[i];    
+  int get_size() const { return size; }
+  int get_capacity() const { return capacity; }
+  bool empty() const { return size == 0; }
 
-		delete[] arr;
-		arr = newArr;
-		capacity = n;
-	}
-	int get_size() const { return size; }
-	int	get_capacity() const { return capacity; }
-	bool empty() const { return size == 0; }
+  /*                      ITERATION SUPPORT                     */
 
-	/*                      ITERATION SUPPORT                     */
+  T *begin() { return arr; }
+  T *end() { return arr + size; } // one past the last valid element
 
-	T* begin() { return arr; }
-	T* end() { return arr + size; }   // one past the last valid element
+  const T *cbegin() const { return arr; }
+  const T *cend() const { return arr + size; }
 
-	const T* cbegin() const { return arr; }
-	const T* cend() const { return arr + size; }
+  void clear() {
+    delete[] arr;
+    arr = nullptr;
+    size = 0;
+    capacity = 0;
+  }
 
-	void clear()
-	{
-		delete[] arr;
-		arr = nullptr;
-		size = 0;
-		capacity = 0;
-	}
+  void Swap(Vector &other) {
+    T *tempArr = arr;
+    int tempSize = size;
+    int tempCap = capacity;
 
-	void Swap(Vector& other)
-	{
-		T* tempArr = arr;
-		int tempSize = size;
-		int tempCap = capacity;
+    arr = other.arr;
+    size = other.size;
+    capacity = other.capacity;
 
-		arr = other.arr;
-		size = other.size;
-		capacity = other.capacity;
-
-		other.arr = tempArr;
-		other.size = tempSize;
-		other.capacity = tempCap;
-	}
-
-
-
+    other.arr = tempArr;
+    other.size = tempSize;
+    other.capacity = tempCap;
+  }
 };
-
