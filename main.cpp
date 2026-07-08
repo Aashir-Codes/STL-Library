@@ -2,20 +2,75 @@
 #include <exception>
 #include <iostream>
 
-int main() {
-  Vector<int> v1(5);
 
-  v1.push_back(67);
 
-  std::cout << v1[0];
+int main()
+{
 
-  try {
-    std::cout << v1[8];
+  Vector<int>v3 (3,20);
 
-  } catch (std::exception &e) {
-    std::cout << e.what();
+  try
+  {
+     
+    std::cout<<"Range based loop!"<<std::endl;
+  for(int val : v3)
+  {
+    std::cout<<val<<" ";
   }
+
+  }
+  catch(...)
+  {
+   std::cout<<"Iterators Bnao benchood!\n";
+  }
+
+  std:: cout<<"\nOut of Try!!!"<<std::endl;
+  for(int i=0;i<v3.get_size();i++)
+  std::cout<<v3[i]<<" ";
+
+
 }
+
+
+int main2()
+{
+  Vector<int>v1;
+
+  try{
+    std::cout<<v1.front();
+  }
+  catch(std::invalid_argument &e)
+  {
+    std::cout<<e.what();
+  }
+v1.push_back(5);
+
+std::cout<<"\n";
+
+try{
+    std::cout<<"The Element at front : "<<v1.front()<<std::endl;;
+  }
+  catch(std::invalid_argument &e)
+  {
+    std::cout<<e.what();
+  }
+
+  std:: cout<<"Clearing Vector!!!\n";
+  v1.clear();
+
+  std::cout<<"Accessing Back!"<<std::endl;
+  try{
+    std::cout<<v1.back();
+  }
+  catch(std::invalid_argument &e)
+  {
+    std::cout<<e.what();
+  }
+ 
+  return 0;
+}
+
+
 int main1() {
   // ── 1. DEFAULT CONSTRUCTOR ──────────────────────────────────────
   std::cout << "=== Default Constructor ===\n";

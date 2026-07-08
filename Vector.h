@@ -26,6 +26,24 @@ public:
   //
   Vector() : size(0), capacity(1), arr(new T[capacity]{}) {};
 
+  Vector(int _size, int value)
+  {
+    if (_size < 0)
+      throw std::invalid_argument(
+          "You cannot initialise a vector with negative size");
+    
+         
+    capacity = _size;
+    size = 0;
+    arr = new T[capacity]{};
+
+    for(int i=0;i<_size;i++)
+    {
+      arr[size++]=value;
+    }
+  
+    
+  }
   Vector(int _size) {
     if (_size < 0)
       throw std::invalid_argument(
@@ -118,6 +136,25 @@ public:
     size = 0;
     capacity = 0;
   }
+
+  T front()
+  {
+    if(size==0)
+    throw(std::invalid_argument("You vector is empty right now"));
+
+    return arr[0];
+  }
+
+  
+  T back()
+  {
+    if(size==0)
+    throw(std::invalid_argument("You vector is empty right now"));
+
+    return arr[size-1];
+  }
+
+
 
   void Swap(Vector &other) {
     T *tempArr = arr;
