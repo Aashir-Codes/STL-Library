@@ -1,7 +1,7 @@
 #pragma once
 #include <exception>
 #include <stdexcept>
-#include <string>
+#include <iostream>
 
 //------------------------------------------------------------
 
@@ -82,9 +82,58 @@ public:
     T &operator*() { return *ptr; }
     T *operator->() { return ptr; }
 
-    bool operator==(Iterator &other) { return other.ptr == ptr; }
+    bool operator!=(const Iterator &other) const { return ptr != other.ptr; }
+    bool operator==(const Iterator &other) const { return ptr == other.ptr; }
+  };
 
-    bool operator!=(Iterator &other) { return !(other.ptr == ptr); }
+  //------------------------------------------------------------
+
+  //                     REVERSE ITERATOR
+
+  //------------------------------------------------------------
+  class ReverseIterator
+  {
+
+  private:
+    T *ptr;
+
+  public:
+    ReverseIterator(T *_ptr)
+        : ptr(_ptr) {};
+
+    ReverseIterator &operator++()
+    {
+      --ptr;
+      return *this;
+    }
+
+    ReverseIterator operator++(int)
+    {
+
+      ReverseIterator temp = *this;
+      --ptr;
+      return temp;
+    }
+
+    ReverseIterator &operator--()
+    {
+      ++ptr;
+      return *this;
+    }
+
+    ReverseIterator operator--(int)
+    {
+
+      ReverseIterator temp = *this;
+      ++ptr;
+      return temp;
+    }
+
+    T &operator*() { return *ptr; }
+    T *operator->() { return ptr; }
+
+    bool operator!=(const ReverseIterator &other) const { return ptr != other.ptr; }
+    bool operator==(const ReverseIterator &other) const { return ptr == other.ptr; }
   };
 
   //------------------------------------------------------------
@@ -226,7 +275,7 @@ public:
       reserve((capacity == 0) ? 1 : capacity * 2);
 
     for (int i = size; i > index; i--)
-      swap(arr[i], arr[i - 1]);
+      std::swap(arr[i], arr[i - 1]);
 
     arr[index] = value;
 
@@ -268,7 +317,8 @@ public:
   //------------------------------------------------------------
   Iterator begin() { return Iterator(arr); }
   Iterator end() { return Iterator(arr + size); } // one past the last valid element
-
+  ReverseIterator rbegin() { return ReverseIterator(arr + size - 1); }
+  ReverseIterator rend() { return ReverseIterator(arr - 1); }
   const T *cbegin() const { return arr; }
   const T *cend() const { return arr + size; }
 
@@ -304,7 +354,7 @@ public:
   {
 
     std::cout << "Size : " << size << std::endl;
-    std::cout << "Capacity: " << capacity << stf::endl;
+    std::cout << "Capacity: " << capacity << std::endl;
     std::cout << "Data: [ ";
 
     for (auto &element : *this)
