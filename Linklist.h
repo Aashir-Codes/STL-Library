@@ -1,12 +1,13 @@
 
 
+#include "node.h"
 template <typename Type>
 
-class Linklist
+class LinkList
 {
-
 private:
-    Type *Head;
-    Type *Tail;
-    int size;
+    node<Type> *Head;
+    int size; // for knowing how many nodes are there
+public:
+    LinkList() : Head(nullptr), size(0) {}
 };
