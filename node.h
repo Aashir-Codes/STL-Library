@@ -1,6 +1,7 @@
 
 
 template <typename T>
+
 class node
 {
 private:
@@ -14,4 +15,7 @@ public:
     {
         pointer = ptr;
     }
+
+    node<T> *get_ptr() const { return pointer; }
+    T get_value() const { return value; }
 };

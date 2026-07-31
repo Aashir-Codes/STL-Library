@@ -12,13 +12,13 @@ int main()
 
     for (int i = 0; i < 4; i++)
     {
-        if (arr[i] == '[' or arr[i] == '(')
+        if (arr[i] == '[' || arr[i] == '(')
         {
             tracker.push(arr[i]);
             continue;
         }
 
-        if ((arr[i] == ']' and tracker.top() == '[') or (arr[i] == ')' and tracker.top() == '('))
+        if ((arr[i] == ']' && tracker.top() == '[') || (arr[i] == ')' && tracker.top() == '('))
             tracker.pop();
     }
 
