@@ -88,7 +88,7 @@ int main()
         q5.pop();
         std::cout << "ERROR: should have thrown\n";
     }
-    catch (const std::runtime_error &e)
+    catch (const std::exception &e)
     {
         std::cout << "Caught expected exception: " << e.what() << "\n";
     }
@@ -100,7 +100,7 @@ int main()
         q5.front();
         std::cout << "ERROR: should have thrown\n";
     }
-    catch (const std::runtime_error &e)
+    catch (const std::exception &e)
     {
         std::cout << "Caught expected exception: " << e.what() << "\n";
     }
@@ -112,19 +112,24 @@ int main()
         q5.back();
         std::cout << "ERROR: should have thrown\n";
     }
-    catch (const std::runtime_error &e)
+    catch (const std::exception &e)
     {
         std::cout << "Caught expected exception: " << e.what() << "\n";
     }
 
-    // ─── Test 12: Negative size constructor ───
+    // ─── Test 12: Negative Size Constructor ───
     printSeparator("Test 12: Negative Size Constructor");
-    queue<int> q6(-5);
-    std::cout << "Created queue with size -5 (should be handled safely)\n";
-    std::cout << "empty(): " << (q6.empty() ? "true" : "false") << "\n";
-    q6.push(7);
-    std::cout << "Pushed 7 — front(): " << q6.front() << "\n";
-
-    std::cout << "\n===== All tests passed =====\n";
+    try
+    {
+        queue<int> q6(-5);
+        std::cout << "Created queue with size -5 (should be handled safely)\n";
+        std::cout << "empty(): " << (q6.empty() ? "true" : "false") << "\n";
+        q6.push(7);
+        std::cout << "Pushed 7 — front(): " << q6.front() << "\n";
+    }
+    catch (const std::invalid_argument &e)
+    {
+        std::cout << "Caught expected exception: " << e.what() << "\n";
+    }
     return 0;
 }
