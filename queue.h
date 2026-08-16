@@ -26,8 +26,7 @@ public:
         }
         values.reserve(size);
     }
-
-    void push(Type value)
+    void push(const Type &value) // <-- no copy, just a reference
     {
         values.push_back(value);
     }
@@ -56,12 +55,12 @@ public:
         {
             throw(std::invalid_argument("Queue is Empty!!!"));
         }
-        return values[values.size() - 1];
+        return values[values.get_size() - 1];
     }
 
-    size_t size() const
+    int size() const
     {
-        return values.size();
+        return values.get_size();
     }
 
     ~queue()
@@ -82,7 +81,7 @@ public:
         }
 
         out << "front -> [ ";
-        for (size_t i = 0; i < object.size(); i++)
+        for (int i = 0; i < object.size(); i++)
         {
             out << object.values[i];
             if (i < object.size() - 1)
