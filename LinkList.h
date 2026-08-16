@@ -11,9 +11,44 @@ private:
     node<Type> *Head;
     int size; // for knowing how many nodes are there
 public:
+    //<--------------------------------------------------------------------------->
+    //                             CONSTRUCTOR
+    //<--------------------------------------------------------------------------->
+
     LinkList() : Head(nullptr), size(0) {};
 
+    //<--------------------------------------------------------------------------->
+    //                               GETTERS
+    //<--------------------------------------------------------------------------->
+
     node<Type> *get_head() const { return Head; }
+    int get_size() const { return size; }
+
+    Type get_at(int position)
+    {
+        if (Head == nullptr)
+        {
+            throw std::underflow_error("List is empty!");
+        }
+
+        if (position >= size || position < 0)
+        {
+            throw(std::invalid_argument("out of range!"));
+        }
+
+        node<Type> *current = Head;
+
+        for (int i = 0; i < position; i++)
+        {
+            current = current->get_ptr();
+        }
+
+        return current->get_value();
+    }
+
+    //<--------------------------------------------------------------------------->
+    //                               INSERT
+    //<--------------------------------------------------------------------------->
 
     void insert_at_front(Type _value)
     {
@@ -74,6 +109,10 @@ public:
         size++;
     }
 
+    //<--------------------------------------------------------------------------->
+    //                          FRIEND FUNCTION
+    //<--------------------------------------------------------------------------->
+
     friend std::ostream &operator<<(std::ostream &out, const LinkList &other)
     {
         out << "[ ";
@@ -90,7 +129,9 @@ public:
         return out;
     }
 
-    int get_size() const { return size; }
+    //<--------------------------------------------------------------------------->
+    //                               UTILITIES
+    //<--------------------------------------------------------------------------->
 
     bool empty() const { return size == 0; }
 
@@ -111,6 +152,10 @@ public:
         }
         size = 0;
     }
+
+    //<--------------------------------------------------------------------------->
+    //                              DELETE
+    //<--------------------------------------------------------------------------->
 
     void delete_at_front()
     {
@@ -216,6 +261,10 @@ public:
         delete_at(index);
     }
 
+    //<--------------------------------------------------------------------------->
+    //                              SEARCH
+    //<--------------------------------------------------------------------------->
+
     int search(Type value)
     {
 
@@ -237,5 +286,76 @@ public:
         }
 
         throw(std::invalid_argument("Value is not available in the Link List!"));
+    }
+
+    //<--------------------------------------------------------------------------->
+    //                                 REVERSE
+    //<--------------------------------------------------------------------------->
+
+    // ## Reversing A LinkList
+    /*
+    current node address -> will be saved in pointer
+    we go to next node
+
+    we move our current pointer next node
+    assign our previous node  address to the current node
+    and take its address address in the variable
+
+
+    so a current pointer to traverse
+    we need the current pointer to move to next node before we assign the previous node address to
+    the current node and then atke the address of the previous node and save it in the pointer and process remain same after wards
+
+    so three pointers just like life past present and future here is
+    * previous = nullptr at start
+    * present = current node and Head at start
+    * future  = 2nd node and
+
+
+    space complexity o(1)
+    time complexity  o(n)
+
+    */
+
+    bool has_cycle()
+    {
+        node<Type> *slow = Head;
+        node<Type> *fast = Head;
+
+        while (fast != nullptr && fast->get_ptr()->get_ptr() == nullptr)
+        {
+
+            fast = fast->get_ptr()->get_ptr();
+            slow = slow->get_ptr();
+
+            if (fast == slow)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    void Reverse()
+    {
+        if (Head == nullptr)
+        {
+            throw(std::underflow_error("LinkList is empty !!!"));
+        }
+
+        node<Type> *previous = nullptr;
+        node<Type> *current = Head;
+        node<Type> *next = nullptr;
+
+        while (current != nullptr)
+        {
+            next = current->get_ptr();
+            current->assign_ptr(previous);
+            previous = current;
+            current = next;
+        }
+
+        Head = previous;
     }
 };
