@@ -2,6 +2,7 @@
 #include <exception>
 #include <stdexcept>
 #include <iostream>
+#include <utility>
 
 //------------------------------------------------------------
 
@@ -14,25 +15,23 @@ template <typename T>
 class Vector
 {
 private:
-  T *arr;
-  int size;
+    int size;
   int capacity;
+  T *arr;
 
   //------------------------------------------------------------
 
   //                 Private Functions
 
   //------------------------------------------------------------
+
   void Shifting(int index)
   {
-
     if (index < 0 || index > size - 1)
-    {
-
       throw std::out_of_range("index is out of bound");
-    }
+
     for (int i = index; i < size - 1; i++)
-      arr[i] = arr[i + 1];
+      arr[i] = std::move(arr[i + 1]); // move instead of copy
   }
 
 public:
@@ -141,7 +140,7 @@ public:
   //                  RULE OF THREE
 
   //------------------------------------------------------------
-  Vector() : size(0), capacity(1), arr(new T[capacity]{}) {};
+  Vector() : size(0), capacity(1), arr(new T[1]{}) {};
 
   Vector(int _size, int value)
   {
@@ -220,11 +219,10 @@ public:
       throw std::underflow_error("Cannot pop from empty vector");
     size--;
   }
-  void push_back(T object)
+  void push_back(const T &object)
   {
     if (size == capacity)
       reserve((capacity == 0) ? 1 : capacity * 2);
-
     arr[size++] = object;
   }
 
@@ -243,7 +241,9 @@ public:
 
     T *newArr = new T[n]{};
     for (int i = 0; i < size; i++)
-      newArr[i] = arr[i];
+    {
+      newArr[i] = std::move(arr[i]);
+    }
 
     delete[] arr;
     arr = newArr;
@@ -252,7 +252,6 @@ public:
   void clear()
   {
     size = 0;
-    // just reset the marker, keep the allocation, so this function doesn't depend on other ok
   }
 
   T front()
