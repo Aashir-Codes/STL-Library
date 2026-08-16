@@ -146,8 +146,7 @@ public:
   Vector(int _size, int value)
   {
     if (_size < 0)
-      throw std::invalid_argument(
-          "You cannot initialise a vector with negative size");
+      throw std::invalid_argument("You cannot initialise a vector with negative size");
 
     capacity = _size;
     size = 0;
@@ -207,6 +206,14 @@ public:
 
     return arr[index];
   }
+
+  const T &operator[](int index) const
+  {
+    if (index < 0 || index >= size)
+      throw std::out_of_range("Index is out of Bound!");
+    return arr[index];
+  }
+
   void Pop_back()
   {
     if (size == 0)
@@ -244,7 +251,8 @@ public:
   }
   void clear()
   {
-    size = 0; // just reset the marker, keep the allocation, so this function doesn't depend on other ok
+    size = 0;
+    // just reset the marker, keep the allocation, so this function doesn't depend on other ok
   }
 
   T front()

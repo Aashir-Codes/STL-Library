@@ -2,6 +2,7 @@
 #include "Vector.h"
 #include <exception>
 #include <iomanip>
+#include <sstream>
 
 template <typename T>
 class Stack
@@ -23,29 +24,22 @@ public:
     void pop()
     {
         if (stack.empty())
-            throw(std::runtime_error("Stack under flow"));
-
+            throw std::runtime_error("Stack under flow");
         stack.Pop_back();
     }
 
     T top()
     {
         if (stack.empty())
-        {
-            throw(std::runtime_error("Stack under flow"));
-        }
-
+            throw std::runtime_error("Stack under flow");
         return stack.back();
     }
 
-    bool is_empty()
-    {
-        return stack.empty();
-    }
+    bool is_empty() const { return stack.empty(); } // add const
 
     int size() const { return stack.get_size(); }
 
-    bool is_full()
+    bool is_full() const // add const
     {
         return stack.get_size() == stack.get_capacity();
     }
@@ -55,21 +49,23 @@ public:
         stack.clear();
     }
 
-    friend std::ostream &operator<<(std::ostream &out, Stack &object)
+    friend std::ostream &operator<<(std::ostream &out, const Stack &object)
     {
-        char fill = -37;
+        char fill = (char)219; // fix: explicit cast
 
         int maxWidth = 0;
         for (int i = 0; i < object.size(); i++)
         {
-            int len = std::to_string(object.stack[i]).length();
+            std::ostringstream oss; // fix: works for any T
+            oss << object.stack[i];
+            int len = (int)oss.str().length();
             if (len > maxWidth)
                 maxWidth = len;
         }
 
         int boxWidth = maxWidth + 4;
 
-        for (int _ = 0; _ < boxWidth; _++)
+        for (int i = 0; i < boxWidth; i++) // fix: _ replaced with i
             out << fill;
         out << std::endl;
 
@@ -83,7 +79,7 @@ public:
                 << std::endl;
         }
 
-        for (int _ = 0; _ < boxWidth; _++)
+        for (int i = 0; i < boxWidth; i++) // fix: _ replaced with i
             out << fill;
         out << std::endl;
 
