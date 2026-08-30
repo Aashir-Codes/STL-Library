@@ -15,7 +15,7 @@ template <typename T>
 class Vector
 {
 private:
-    int size;
+  int size;
   int capacity;
   T *arr;
 

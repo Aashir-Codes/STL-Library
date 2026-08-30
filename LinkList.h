@@ -9,6 +9,7 @@ class LinkList
 {
 private:
     node<Type> *Head;
+
     int size; // for knowing how many nodes are there
 public:
     //<--------------------------------------------------------------------------->
@@ -317,24 +318,55 @@ public:
 
     */
 
-    bool has_cycle()
+    bool has_a_cycle()
     {
         node<Type> *slow = Head;
         node<Type> *fast = Head;
 
-        while (fast != nullptr && fast->get_ptr()->get_ptr() == nullptr)
+        while (fast != nullptr && fast->get_ptr() != nullptr)
         {
-
-            fast = fast->get_ptr()->get_ptr();
             slow = slow->get_ptr();
+            fast = fast->get_ptr()->get_ptr();
 
-            if (fast == slow)
+            if (slow == fast)
             {
                 return true;
             }
         }
 
         return false;
+    }
+
+    node<Type> *find_node()
+    {
+        if (!has_a_cycle())
+        {
+            throw(std::invalid_argument("Doesn't have a cycle"));
+        }
+
+        node<Type> *slow = Head;
+        node<Type> *fast = Head;
+
+        while (fast != nullptr && fast->get_ptr() != nullptr)
+        {
+            slow = slow->get_ptr();
+            fast = fast->get_ptr()->get_ptr();
+
+            if (slow == fast)
+            {
+                break;
+            }
+        }
+
+        slow = Head;
+
+        while (slow != fast)
+        {
+            slow = slow->get_ptr();
+            fast = fast->get_ptr();
+        }
+
+        return slow;
     }
 
     void Reverse()
